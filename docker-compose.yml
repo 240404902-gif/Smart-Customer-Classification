@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:19
+    container_name: musteri_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: MusteriSiniflandirma
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data_yeni:/var/lib/postgresql
+
+  app:
+    build: .
+    container_name: musteri_uygulama
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+volumes:
+  postgres_data_yeni:
